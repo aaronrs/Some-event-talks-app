@@ -1,0 +1,42 @@
+# Byte-order mark (BOM)
+*﻿
+
+# Dependencies
+node_modules/
+jspm_packages/
+
+# Build artifacts
+dist/
+build/
+out/
+.next/
+.nuxt/
+next/
+nuxt/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Runtime data
+*.pid
+*.seed
+*.pid.lock
+
+# IDEs and editors
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Gemini CLI specific configurations
+.gemini/

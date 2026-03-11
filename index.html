@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Summit 2026</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .event-description {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #555;
+            font-size: 1.1em;
+        }
+
+        /* Schedule Table Styles */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .schedule-table th,
+        .schedule-table td {
+            border: 1px solid #e0e0e0;
+            padding: 15px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .schedule-table th {
+            background-color: #ecf0f1;
+            font-weight: 600;
+            color: #34495e;
+        }
+        .schedule-table td.time {
+            width: 120px; /* Fixed width for time column */
+            font-weight: bold;
+            color: #34495e;
+            background-color: #f8f9f9;
+        }
+        .schedule-table td.event-details {
+            background-color: #fff;
+        }
+        .schedule-table td.event-details h4 {
+            margin-top: 0;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            cursor: pointer; /* Indicate clickable for details */
+            transition: color 0.2s ease-in-out;
+        }
+        .schedule-table td.event-details h4:hover {
+            color: #3498db;
+        }
+        .schedule-table td.event-details .speakers,
+        .schedule-table td.event-details .categories {
+            font-size: 0.9em;
+            color: #555;
+            margin-top: 5px;
+            display: block;
+        }
+        .schedule-table td.event-details .categories {
+            font-style: italic;
+        }
+        .schedule-table td.event-details .description {
+            font-size: 0.95em;
+            color: #444;
+            margin-top: 10px;
+        }
+        .schedule-table .lunch-break, .schedule-table .transition {
+            background-color: #f0f8ff; /* Light blue for breaks/transitions */
+            font-style: italic;
+            color: #2980b9;
+        }
+        .schedule-table .transition h4 {
+            cursor: default; /* Not clickable */
+            color: #2980b9;
+        }
+
+        /* Search/Filter Styles */
+        .filter-container {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: #eaf2f8;
+            border-radius: 5px;
+            border: 1px solid #d4e6f1;
+        }
+        .filter-container label {
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.1em;
+            color: #2c3e50;
+        }
+        .filter-container select,
+        .filter-container button {
+            padding: 10px 15px;
+            margin: 5px 5px;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            font-size: 1em;
+            background-color: #fff;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+        }
+        .filter-container select:focus,
+        .filter-container button:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.3);
+        }
+        .filter-container button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+        }
+        .filter-container button:hover {
+            background-color: #2980b9;
+        }
+        .filter-container button.active {
+            background-color: #2980b9;
+            font-weight: bold;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1000; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0,0,0,0.6); /* Black w/ opacity */
+            backdrop-filter: blur(5px); /* Optional: blur effect */
+            -webkit-backdrop-filter: blur(5px); /* Safari */
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto; /* 10% from the top and centered */
+            padding: 30px;
+            border: 1px solid #888;
+            width: 80%; /* Could be more or less, depending on screen size */
+            max-width: 600px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(-20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        .modal-header {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .modal-header h3 {
+            margin: 0;
+            font-size: 1.8em;
+            color: #2c3e50;
+        }
+        .close-button {
+            color: #aaa;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s ease-in-out;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: #e74c3c;
+            text-decoration: none;
+        }
+        .modal-body .speakers,
+        .modal-body .categories {
+            margin-bottom: 15px;
+            font-size: 1.05em;
+            color: #444;
+        }
+        .modal-body .categories span {
+            background-color: #e8f6fd;
+            color: #3498db;
+            padding: 5px 10px;
+            border-radius: 4px;
+            margin-right: 5px;
+            font-size: 0.9em;
+            display: inline-block; /* For spacing */
+            margin-top: 5px;
+        }
+        .modal-body .description {
+            margin-top: 20px;
+            font-size: 1em;
+            color: #555;
+        }
+        .modal-footer {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            text-align: right;
+        }
+        .modal-footer button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        .modal-footer button:hover {
+            background-color: #bdc3c7;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+                padding: 15px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            .schedule-table th,
+            .schedule-table td {
+                padding: 10px 8px;
+            }
+            .schedule-table td.time {
+                width: 100px;
+            }
+            .filter-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .filter-container label {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+            .filter-container select,
+            .filter-container button {
+                width: 90%;
+                margin: 5px auto;
+                display: block;
+            }
+            .modal-content {
+                width: 90%;
+                margin: 15% auto;
+            }
+        }
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            .schedule-table th,
+            .schedule-table td {
+                font-size: 0.9em;
+                padding: 8px 5px;
+            }
+            .schedule-table td.time {
+                width: 80px;
+            }
+            .modal-content {
+                padding: 20px;
+            }
+            .modal-header h3 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Tech Summit 2026</h1>
+        <p class="event-description">A full day of insightful talks on the latest in technology.</p>
+
+        <div class="filter-container">
+            <label for="category-filter">Filter by Category:</label>
+            <select id="category-filter">
+                <option value="all">All Categories</option>
+                <!-- Options will be populated by JavaScript -->
+            </select>
+        </div>
+
+        <table class="schedule-table">
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Event</th>
+                </tr>
+            </thead>
+            <tbody id="schedule-body">
+                <!-- Schedule rows will be populated by JavaScript -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- The Modal -->
+    <div id="talkModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <div class="modal-header">
+                <h3 id="modal-title"></h3>
+            </div>
+            <div class="modal-body">
+                <p class="speakers"><strong>Speakers:</strong> <span id="modal-speakers"></span></p>
+                <p class="categories"><strong>Categories:</strong> <span id="modal-categories"></span></p>
+                <p class="description"><strong>Description:</strong> <span id="modal-description"></span></p>
+            </div>
+            <div class="modal-footer">
+                <button id="modal-close-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const eventData = {
+            title: "Tech Summit 2026",
+            description: "A full day of insightful talks on the latest in technology.",
+            schedule: [
+                { time: "10:00 AM", type: "start" },
+                { time: "10:00 AM", type: "talk", duration: "1 hour", talkIndex: 0 },
+                { time: "11:00 AM", type: "transition", duration: "10 minutes" },
+                { time: "11:10 AM", type: "talk", duration: "1 hour", talkIndex: 1 },
+                { time: "12:10 PM", type: "transition", duration: "10 minutes" },
+                { time: "12:20 PM", type: "talk", duration: "1 hour", talkIndex: 2 },
+                { time: "1:20 PM", type: "lunch", duration: "1 hour" },
+                { time: "2:20 PM", type: "talk", duration: "1 hour", talkIndex: 3 },
+                { time: "3:20 PM", type: "transition", duration: "10 minutes" },
+                { time: "3:30 PM", type: "talk", duration: "1 hour", talkIndex: 4 },
+                { time: "4:30 PM", type: "transition", duration: "10 minutes" },
+                { time: "4:40 PM", type: "talk", duration: "1 hour", talkIndex: 5 },
+                { time: "5:40 PM", type: "end" }
+            ],
+            talks: [
+                {
+                    id: 0,
+                    title: "Introduction to Cloud-Native Architectures",
+                    speakers: ["Jane Smith"],
+                    categories: ["Cloud-Native", "DevOps"],
+                    duration: "1 hour",
+                    description: "Explore the fundamental concepts and benefits of cloud-native computing, covering microservices, containerization, and CI/CD pipelines for building scalable and resilient applications."
+                },
+                {
+                    id: 1,
+                    title: "Java DevOps",
+                    speakers: ["John Smith"],
+                    categories: ["Java", "DevOps"],
+                    duration: "1 hour",
+                    description: "Learn how to integrate Java applications into a robust DevOps workflow, focusing on build automation, continuous integration, and deployment strategies."
+                },
+                {
+                    id: 2,
+                    title: "Cloud-Native Patterns Deep Dive",
+                    speakers: ["Tim Smith"],
+                    categories: ["Cloud-Native", "DevOps"],
+                    duration: "1 hour",
+                    description: "Delve into advanced cloud-native patterns like service meshes, serverless functions, and GitOps, understanding their implementation and impact."
+                },
+                {
+                    id: 3,
+                    title: "Securing Cloud-Native Applications",
+                    speakers: ["Nat Smith"],
+                    categories: ["Cloud-Native", "Security", "DevOps"],
+                    duration: "1 hour",
+                    description: "Understand the security challenges and solutions inherent in cloud-native environments, from container security to API gateways and zero-trust models."
+                },
+                {
+                    id: 4,
+                    title: "Migrating to Cloud-Native",
+                    speakers: ["Andy Smith"],
+                    categories: ["Cloud-Native", "Migration", "DevOps"],
+                    duration: "1 hour",
+                    description: "A practical guide to migrating existing applications to a cloud-native architecture, covering assessment, strategy, and phased implementation."
+                },
+                {
+                    id: 5,
+                    title: "Observability in Cloud-Native Systems",
+                    speakers: ["will Smith"],
+                    categories: ["Cloud-Native", "Observability", "DevOps"],
+                    duration: "1 hour",
+                    description: "Learn how to effectively monitor, log, and trace distributed cloud-native applications using modern observability tools and practices."
+                }
+            ]
+        };
+
+        // --- Global Variables ---
+        const scheduleBody = document.getElementById('schedule-body');
+        const categoryFilter = document.getElementById('category-filter');
+        const modal = document.getElementById('talkModal');
+        const closeModalButton = document.getElementsByClassName('close-button')[0];
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+        const modalTitle = document.getElementById('modal-title');
+        const modalSpeakers = document.getElementById('modal-speakers');
+        const modalCategories = document.getElementById('modal-categories');
+        const modalDescription = document.getElementById('modal-description');
+
+        let currentFilteredTalks = []; // To hold talks currently visible after filtering
+
+        // --- Helper Functions ---
+
+        // Format Time (e.g., "10:00 AM")
+        function formatTime(timeStr) {
+            // Assuming timeStr is already in a user-friendly format like "10:00 AM"
+            return timeStr;
+        }
+
+        // Get unique categories for filter options
+        function getAllCategories() {
+            const categories = new Set();
+            eventData.talks.forEach(talk => {
+                talk.categories.forEach(cat => categories.add(cat));
+            });
+            return Array.from(categories).sort();
+        }
+
+        // Populate filter dropdown
+        function populateFilter() {
+            const categories = getAllCategories();
+            categories.forEach(cat => {
+                const option = document.createElement('option');
+                option.value = cat;
+                option.textContent = cat;
+                categoryFilter.appendChild(option);
+            });
+        }
+
+        // Update schedule table based on filter
+        function renderSchedule(filterCategory = 'all') {
+            scheduleBody.innerHTML = ''; // Clear existing schedule
+            currentFilteredTalks = []; // Reset filtered talks list
+
+            eventData.schedule.forEach((item, scheduleIndex) => {
+                const row = document.createElement('tr');
+                const timeCell = document.createElement('td');
+                timeCell.classList.add('time');
+                timeCell.textContent = formatTime(item.time);
+                row.appendChild(timeCell);
+
+                const eventCell = document.createElement('td');
+                eventCell.classList.add('event-details');
+
+                if (item.type === 'talk') {
+                    const talk = eventData.talks[item.talkIndex];
+
+                    // Check if the talk matches the filter
+                    const matchesFilter = (filterCategory === 'all' || talk.categories.includes(filterCategory));
+
+                    if (matchesFilter) {
+                        currentFilteredTalks.push(talk); // Add to list of visible talks
+
+                        const titleElement = document.createElement('h4');
+                        titleElement.textContent = talk.title;
+                        titleElement.dataset.talkId = talk.id; // Store talk ID for modal
+
+                        const speakersElement = document.createElement('span');
+                        speakersElement.classList.add('speakers');
+                        speakersElement.textContent = `Speakers: ${talk.speakers.join(', ')}`;
+
+                        const categoriesElement = document.createElement('span');
+                        categoriesElement.classList.add('categories');
+                        categoriesElement.textContent = `Categories: ${talk.categories.join(', ')}`;
+
+                        eventCell.appendChild(titleElement);
+                        eventCell.appendChild(speakersElement);
+                        eventCell.appendChild(categoriesElement);
+
+                        // Add click listener to show modal for talks
+                        titleElement.onclick = () => openModal(talk);
+
+                    } else {
+                        // If talk doesn't match filter, still add a row but make it empty or indicate it's hidden
+                        eventCell.innerHTML = '<p><em>Hidden by filter</em></p>';
+                        eventCell.style.display = 'none'; // Hide rows that don't match filter
+                    }
+                } else if (item.type === 'lunch') {
+                    eventCell.classList.add('lunch-break');
+                    eventCell.innerHTML = `<h4>Lunch Break</h4><p>${item.duration}</p>`;
+                } else if (item.type === 'transition') {
+                    eventCell.classList.add('transition');
+                    eventCell.innerHTML = `<h4>Transition</h4><p>${item.duration}</p>`;
+                } else if (item.type === 'start') {
+                    eventCell.innerHTML = `<h4>Event Starts</h4>`;
+                } else if (item.type === 'end') {
+                    eventCell.innerHTML = `<h4>Event Ends</h4>`;
+                }
+
+                // Append the event cell to the row
+                row.appendChild(eventCell);
+                // Only append the row if it's not a hidden talk or if it's a break/transition/start/end
+                if (!eventCell.style.display || eventCell.style.display !== 'none') {
+                   scheduleBody.appendChild(row);
+                }
+            });
+        }
+
+        // Open Modal
+        function openModal(talk) {
+            modalTitle.textContent = talk.title;
+            modalSpeakers.textContent = talk.speakers.join(', ');
+            modalCategories.innerHTML = talk.categories.map(cat => `<span>${cat}</span>`).join('');
+            modalDescription.textContent = talk.description;
+            modal.style.display = "block";
+        }
+
+        // Close Modal
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        // --- Event Listeners ---
+        categoryFilter.addEventListener('change', (event) => {
+            renderSchedule(event.target.value);
+        });
+
+        closeModalButton.onclick = () => closeModal();
+        modalCloseBtn.onclick = () => closeModal();
+
+        // Close modal if user clicks outside of modal content
+        window.onclick = function(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // --- Initial Setup ---
+        document.addEventListener('DOMContentLoaded', () => {
+            populateFilter();
+            renderSchedule(); // Render schedule with default 'all' filter
+        });
+
+    </script>
+
+</body>
+</html>
